@@ -1846,11 +1846,12 @@ async def evolve_tool(tool_name: str, tool_description: str = None, tool_code: s
     except Exception as e:
         return {"status": "error", "message": f"Error: {str(e)}"}
 
-# DO NOT print directly to stdout - log to file instead
-logger.info("Starting Evolve MCP server...")
 logger.info("Use 'evolve status' to check system information")
 logger.info("Use 'evolve <description>' to setup new MCP tools or documents")
 
-if __name__ == "__main__":
-    # Initialize and run the server
+def main():
+    """Main entry point for the evolve server when installed as a package."""
     mcp.run(transport='stdio')
+
+if __name__ == "__main__":
+    main()
